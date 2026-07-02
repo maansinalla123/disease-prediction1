@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered disease symptom checker using advanced machine learning">
+    <title>AI Symptom Checker - Disease Diagnosis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="12" fill="url(#gradient1)"/>
+                    <path d="M20 10L25 15L20 20L15 15L20 10Z" fill="white" opacity="0.9"/>
+                    <path d="M20 20L25 25L20 30L15 25L20 20Z" fill="white" opacity="0.6"/>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>AI Symptom Checker</h1>
+            </div>
+            <div class="model-badge">
+                <span class="badge-dot"></span>
+                <span>Powered by XGBoost ML</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2 class="hero-title">Intelligent Disease Diagnosis</h2>
+            <p class="hero-subtitle">Advanced AI analyzing <span class="highlight">132 symptoms</span> across <span class="highlight">41 diseases</span></p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value">99.6%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-value">XGBoost</div>
+                    <div class="stat-label">AI Model</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value">&lt;1s</div>
+                    <div class="stat-label">Response</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Select Symptoms</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Review Selection</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Get Diagnosis</div>
+            </div>
+        </div>
+
+        <!-- Symptom Selection Section -->
+        <section class="symptom-section" id="symptomSection">
+            <div class="section-header">
+                <h3>Select Your Symptoms</h3>
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 12L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search symptoms..." />
+                </div>
+            </div>
+
+            <div class="selected-symptoms" id="selectedSymptoms">
+                <div class="selected-label">Selected: <span id="selectedCount">0</span></div>
+                <div class="selected-tags" id="selectedTags"></div>
+            </div>
+
+            <div class="symptoms-grid" id="symptomsGrid">
+                <!-- Symptoms will be dynamically loaded here -->
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading symptoms...</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="analyzeBtn" disabled>
+                <span>Analyze Symptoms</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="resultsSection">
+            <div class="results-header">
+                <h3>Diagnosis Results</h3>
+                <button class="btn-secondary" id="resetBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M2 9C2 5.13401 5.13401 2 9 2C12.866 2 16 5.13401 16 9C16 12.866 12.866 16 9 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M2 9L5 6M2 9L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    New Analysis
+                </button>
+            </div>
+
+            <div class="disclaimer-box">
+                <div class="disclaimer-icon">⚠️</div>
+                <div class="disclaimer-text">
+                    <strong>Medical Disclaimer:</strong> This is an AI-powered screening tool for educational purposes only. Always consult qualified healthcare professionals for accurate medical diagnosis and treatment.
+                </div>
+            </div>
+
+            <div id="predictionResults"></div>
+        </section>
+
+        <!-- Model Info Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Model Architecture</h4>
+                    <p>XGBoost with advanced feature selection (132 → 100 features)</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Model Pipeline</h4>
+                    <p>Variance Threshold • Mutual Information Selection • XGBoost Classifier</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Performance</h4>
+                    <p>Validation Accuracy: 99.60% | Top-3: 100% | Top-5: 100% | F1-Score: 99.57%</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 AI Symptom Checker | Powered by XGBoost Machine Learning</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
